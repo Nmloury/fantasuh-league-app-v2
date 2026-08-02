@@ -21,6 +21,63 @@ PRs as a request surface: off (private solo repo).
 - Statuses (Backlog/Todo/In Progress/In Review/Done/Canceled/Duplicate) are
   workflow states. Triage roles are labels and never map to statuses.
 
+## Delegation to implementation agents (Codex)
+
+Planning sessions (Claude) own architecture, ADRs, issue decomposition,
+requirement quality, cross-issue consistency, and milestone review. Codex
+Cloud is the primary implementation agent for routine build work. Linear is
+the durable source of truth; never treat either agent's conversation history
+as essential project state.
+
+Vocabulary mapping — do NOT create parallel labels; these concepts already
+exist here:
+
+| Codex-workflow term | This repo's construct                                  |
+| ------------------- | ------------------------------------------------------ |
+| codex-ready         | `ready-for-agent` label + status Todo + no open blockers |
+| needs-human         | `ready-for-human` label                                |
+| needs-design        | `needs-triage` or `needs-info` label                   |
+| blocked             | native blocked-by relations only (never a label)       |
+| in-progress         | status In Progress                                     |
+| needs-review        | status In Review                                       |
+
+Delegation rules:
+
+- Delegate by assigning the issue to the Codex agent in Linear (assignment
+  IS the claim) or via an `@Codex` comment. Template:
+  "@Codex implement this issue in Nmloury/fantasuh-league-app-v2. Follow
+  AGENTS.md and the acceptance criteria, run every validation command listed
+  in the issue, post results here, and report any unmet criteria or
+  assumptions."
+- The repository is `Nmloury/fantasuh-league-app-v2`. Never delegate work
+  against `Nmloury/fantasuh-league-app` (read-only prior app).
+- Never delegate an issue with open blockers, without `ready-for-agent`, or
+  missing template sections below.
+- Codex posts progress and results on the issue; review happens on the PR
+  with the issue moved to In Review. Substantial rework goes back to the
+  issue as new requirements — reviewers do not silently rewrite the work.
+
+## Implementation issue template
+
+An implementation issue must contain these sections before it may carry
+`ready-for-agent`:
+
+- **Objective** — the outcome, one paragraph.
+- **Context** — product and technical background; links to the spec, ADRs,
+  and domain terms involved.
+- **Requirements** — what must be true when done.
+- **Non-goals** — explicit scope boundaries.
+- **Acceptance criteria** — checkable, exhaustive.
+- **Dependencies** — native blocking relations wired, plus any soft context.
+- **Likely affected areas** — files/modules expected to change (conflict
+  avoidance for parallel work).
+- **Validation commands** — the exact commands to run (lint, type-check,
+  tests, build) and what must pass.
+- **Constraints** — relevant ADRs or invariants the change must respect.
+
+Issues should be tracer-bullet vertical slices demonstrable on their own,
+not layer tickets ("database", "frontend").
+
 ## Wayfinding operations
 
 - The map is one Linear issue labeled `wayfinder:map` in the project; tickets

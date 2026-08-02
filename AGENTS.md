@@ -31,6 +31,38 @@ stated feasibility or design question.
 - Deterministic facts before generated prose; explainable metrics over opaque
   composite scores; distinguish draft-time knowledge from hindsight.
 
+## Roles and delegation
+
+Planning and review sessions (Claude) own architecture, ADRs, issue
+decomposition, requirement quality, and milestone review. Implementation
+issues carrying `ready-for-agent` are delegated to Codex Cloud through
+Linear. Linear is the durable project state — not any agent's conversation
+history. Delegation rules and the implementation-issue template:
+`docs/agents/issue-tracker.md`.
+
+## Architecture
+
+Decided 2026-08-01; the ADRs in `docs/adr/` are binding:
+
+- Static publication, no always-on server (0001); all page data baked at
+  build time, no client DB access, no keys in the browser (0002).
+- Scheduled jobs on GitHub Actions; Yahoo OAuth token persisted in Postgres,
+  never a static secret (0003).
+- Astro + React islands, TypeScript (0004), deployed to Cloudflare Pages
+  (0005).
+- Supabase Postgres as internal warehouse; schema via Supabase CLI SQL
+  migrations (0006).
+- Editorial LLM = OpenAI API behind a provider-agnostic seam; generation is
+  always downstream of validated facts (0007).
+- Observability: ingestion_runs table, baked status page, freshness
+  watchdog; backups: nightly pg_dump artifact, 30-day retention (0008).
+
+## Commands
+
+No code exists yet. The first scaffold issue must populate this section with
+the repo's lint, type-check, test, and build commands; keeping it current is
+part of every issue that changes tooling.
+
 ## Agent skills
 
 ### Issue tracker
