@@ -43,12 +43,24 @@ exist here:
 
 Delegation rules:
 
-- Delegate by assigning the issue to the Codex agent in Linear (assignment
-  IS the claim) or via an `@Codex` comment. Template:
-  "@Codex implement this issue in Nmloury/fantasuh-league-app-v2. Follow
-  AGENTS.md and the acceptance criteria, run every validation command listed
-  in the issue, post results here, and report any unmet criteria or
-  assumptions."
+- Delegate by setting the issue's `delegate` field to Codex (the human
+  assignee stays the accountable owner). Use the `delegate` field ONLY —
+  adding an `@codex` comment as well spawns a second independent session
+  that redoes the whole task and produces divergent commits (observed
+  2026-08-02 on NEH-16). Reserve `@codex` comments for follow-up
+  instructions within an already-running session.
+- Delegation instructions should state: implement in
+  `Nmloury/fantasuh-league-app-v2`, follow AGENTS.md and the acceptance
+  criteria, run every validation command in the issue, **push a branch and
+  open a PR** (work left only in the sandbox is lost), and report unmet
+  criteria or assumptions honestly rather than claiming completion.
+- **Verify acceptance criteria against the repository, never against the
+  agent's self-report.** Codex has reported "all acceptance criteria are
+  met" while the PR criterion was unmet. Check `gh pr list` and the actual
+  diff before accepting.
+- Codex Cloud's environment must have this repo linked with push
+  credentials; without a configured git remote its sandbox commits go
+  nowhere.
 - The repository is `Nmloury/fantasuh-league-app-v2`. Never delegate work
   against `Nmloury/fantasuh-league-app` (read-only prior app).
 - Never delegate an issue with open blockers, without `ready-for-agent`, or
